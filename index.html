@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mery 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display&display=swap');
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #2b1055, #120136, #000000);
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.contenedor {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Parisienne', cursive;
+    font-size: 4em;
+}
+
+.carta {
+    max-width: 800px;
+    margin: auto;
+    background: rgba(255,255,255,0.2);
+    padding: 40px;
+    border-radius: 40px;
+    backdrop-filter: blur(14px);
+    line-height: 2.1;
+}
+
+.foto img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 0 35px white;
+    margin-top: 30px;
+}
+
+.corazon {
+    font-size: 4em;
+    animation: latir 2s infinite;
+    margin: 20px 0;
+}
+
+@keyframes latir {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.botones button {
+    padding: 15px 40px;
+    margin: 15px;
+    font-size: 1.1em;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+}
+
+.si {
+    background: white;
+    color: #d4145a;
+}
+
+.talvez {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+/* 💖 Lluvia de corazones */
+.corazon-lluvia {
+    position: fixed;
+    top: -40px;
+    font-size: 24px;
+    animation: caer 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Música oculta -->
+<audio id="musica" loop>
+    <source src="MUSICAPARAMERY.mp3" type="audio/mpeg">
+</audio>
+
+<div class="contenedor">
+
+<h1>Mery</h1>
+
+<div class="carta">
+Mery…  
+<br><br>
+Hay personas que llegan sin avisar  
+y terminan quedándose en el corazón.  
+<br><br>
+Desde que apareciste,  
+los días tienen otro brillo  
+y las sonrisas salen solas.  
+<br><br>
+No escribo esto para presionarte,  
+sino porque lo siento  
+y porque hay sentimientos  
+que merecen ser dichos.  
+<br><br>
+Con cariño sincero,  
+<br>
+<strong>ALEXANDER M.G 💖</strong>
+</div>
+
+<div class="foto">
+<img src="MERYTEQUIERO.png" alt="Mery">
+</div>
+
+<div class="corazon">💖</div>
+
+<h2>¿Te gustaría intentar esto conmigo?</h2>
+
+<div class="botones">
+<button class="si" onclick="si()">Sí 💗</button>
+<button class="talvez" onclick="talvez()">Tal vez 🌷</button>
+</div>
+
+</div>
+
+<script>
+/* 🎵 Música automática al primer toque */
+let musicaIniciada = false;
+
+function iniciarMusica() {
+    if (!musicaIniciada) {
+        document.getElementById("musica").play().catch(()=>{});
+        musicaIniciada = true;
+    }
+}
+
+document.addEventListener("click", iniciarMusica);
+document.addEventListener("touchstart", iniciarMusica);
+
+/* 💖 Lluvia de corazones */
+setInterval(() => {
+    const c = document.createElement("div");
+    c.className = "corazon-lluvia";
+    const corazones = ["💖","💗","💕","❤️"];
+    c.innerHTML = corazones[Math.floor(Math.random() * corazones.length)];
+    c.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 8000);
+}, 700);
+
+/* 💗 SÍ */
+function si() {
+    setTimeout(() => {
+        alert("💖 Gracias por este sí… prometo cuidar este sentimiento con todo mi corazón 💖");
+        window.location.href =
+        "https://api.whatsapp.com/send?phone=51921395854&text=Mi respuesta es SÍ 💖";
+    }, 1000);
+}
+
+/* 🌷 TAL VEZ */
+function talvez() {
+    setTimeout(() => {
+        alert("🌷 Gracias por leerme… lo bonito es que ahora sabes lo que siento 🌷");
+        window.location.href =
+        "https://api.whatsapp.com/send?phone=51921395854&text=Aún lo estoy pensando 🌷";
+    }, 600);
+}
+</script>
+
+</body>
+</html>
